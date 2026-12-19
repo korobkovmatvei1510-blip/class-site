@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портал 7ФМИ класса</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Классный сайт 7ФМИ</h1>
+        <nav>
+            <a href="#schedule">Расписание</a>
+            <a href="#homework">Домашнее задание</a>
+            <a href="#news">Новости</a>
+            <a href="#materials">Материалы</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Раздел 1: Расписание -->
+        <section id="schedule">
+            <h2>Расписание уроков и звонков</h2>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showSchedule('mon')">Пн</button>
+                <button class="tab-btn" onclick="showSchedule('tue')">Вт</button>
+                <button class="tab-btn" onclick="showSchedule('wed')">Ср</button>
+            </div>
+            <div id="schedule-content" class="card"></div>
+        </section>
+
+        <!-- Раздел 2: Домашнее задание -->
+        <section id="homework">
+            <h2>Домашние задания</h2>
+            <select id="subject-filter" onchange="filterHomework()">
+                <option value="all">Все предметы</option>
+                <option value="Алгебра">Алгебра</option>
+                <option value="Физика">Физика</option>
+                <option value="Информатика">Информатика</option>
+            </select>
+            <div id="homework-list" class="grid"></div>
+        </section>
+
+        <!-- Раздел 3: Новости -->
+        <section id="news">
+            <h2>Новости и объявления</h2>
+            <div class="card">
+                <span class="badge">Важно</span>
+                <h3>Защита проектов по информатике</h3>
+                <p>Не забудьте подготовить презентации и проверить ссылки на сайты.</p>
+            </div>
+        </section>
+
+        <!-- Раздел 4: Материалы -->
+        <section id="materials">
+            <h2>Полезные материалы и учебники</h2>
+            <div class="grid">
+                <a href="#" class="card link-card">📚 Электронный дневник</a>
+                <a href="#" class="card link-card">📐 Памятки по геометрии</a>
+                <a href="#" class="card link-card">💻 Учебник по информатике</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
