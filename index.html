@@ -1,106 +1,129 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Портал 7ФМИ класса — Лицей №9 «Лидер»</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header>
-        <h1>Классный сайт 7ФМИ</h1>
-        <p class="header-sub">МАОУ Лицей №9 «Лидер» им. А.М. Клешко • г. Красноярск</p>
-        <nav>
-            <button class="nav-btn active" onclick="openTab('about', this)">Главная</button>
-            <button class="nav-btn" onclick="openTab('schedule', this)">Расписание</button>
-            <button class="nav-btn" onclick="openTab('homework', this)">Домашнее задание</button>
-            <button class="nav-btn" onclick="openTab('materials', this)">Материалы</button>
-            <button class="nav-btn" onclick="openTab('contacts', this)">Где нас найти</button>
-        </nav>
-    </header>
+<script>
+// 1. Расписание звонков с 1 по 8 урок
+const bells = [
+    { num: 1, start: "08:00", end: "08:40" },
+    { num: 2, start: "08:50", end: "09:30" },
+    { num: 3, start: "09:40", end: "10:20" },
+    { num: 4, start: "10:50", end: "11:30" },
+    { num: 5, start: "11:50", end: "12:30" },
+    { num: 6, start: "12:40", end: "13:20" },
+    { num: 7, start: "13:30", end: "14:10" },
+    { num: 8, start: "14:20", end: "15:00" }
+];
 
-    <main>
-        <!-- Виджет звонков (работает до 8 урока) -->
-        <div class="bell-widget">
-            <div class="bell-status">
-                <span class="status-dot" id="status-dot"></span>
-                <span id="lesson-status">Загрузка расписания...</span>
-            </div>
-            <div class="bell-timer" id="lesson-timer">--:--</div>
+// 2. Расписание уроков
+const scheduleData = {
+    mon: ["1. Алгебра (каб. 302)", "2. Физика (каб. 210)", "3. Русский язык (каб. 105)", "4. История (каб. 204)"],
+    tue: ["1. Информатика (каб. 401)", "2. Геометрия (каб. 302)", "3. Английский язык (каб. 110)", "4. Биология (каб. 312)"],
+    wed: ["1. Физика (каб. 210)", "2. Алгебра (каб. 302)", "3. Литература (каб. 105)", "4. Физкультура (спортзал)"],
+    thu: ["1. География (каб. 208)", "2. Русский язык (каб. 105)", "3. Информатика (каб. 401)", "4. Обществознание (каб. 204)"],
+    fri: ["1. Геометрия (каб. 302)", "2. Английский язык (каб. 110)", "3. Биология (каб. 312)", "4. ОБЗР (каб. 102)"]
+};
+
+// 3. Домашние задания
+const homeworkData = [
+    { subject: "Алгебра", task: "№ 412, 415 (а, б) в тетради" },
+    { subject: "Физика", task: "§ 24, ответить на вопросы после параграфа" },
+    { subject: "Информатика", task: "Доделать проект сайта класса" },
+    { subject: "Русский язык", task: "Упражнение 184, повторить правило" }
+];
+
+// Переключение верхних фреймов
+function openTab(frameId, clickedBtn) {
+    document.querySelectorAll('.page-frame').forEach(frame => frame.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(frameId).classList.add('active');
+    if (clickedBtn) clickedBtn.classList.add('active');
+}
+
+// Логика виджета звонков
+function timeToSec(str) {
+    const [h, m] = str.split(':').map(Number);
+    return h * 3600 + m * 60;
+}
+
+function formatSec(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function updateBell() {
+    const now = new Date();
+    const statusEl = document.getElementById('lesson-status');
+    const timerEl = document.getElementById('lesson-timer');
+    const dotEl = document.getElementById('status-dot');
+
+    if (now.getDay() === 0) {
+        statusEl.textContent = "Сегодня выходной";
+        timerEl.textContent = "Отдых";
+        dotEl.className = "status-dot";
+        return;
+    }
+
+    const cur = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+    const first = timeToSec(bells[0].start);
+    const last = timeToSec(bells[bells.length - 1].end);
+
+    if (cur < first) {
+        statusEl.textContent = "До 1-го урока осталось:";
+        timerEl.textContent = formatSec(first - cur);
+        dotEl.className = "status-dot break";
+        return;
+    }
+
+    if (cur >= last) {
+        statusEl.textContent = "Уроки на сегодня закончились (8/8)";
+        timerEl.textContent = "Домой";
+        dotEl.className = "status-dot";
+        return;
+    }
+
+    for (let i = 0; i < bells.length; i++) {
+        const s = timeToSec(bells[i].start);
+        const e = timeToSec(bells[i].end);
+
+        if (cur >= s && cur < e) {
+            statusEl.textContent = `Идёт ${bells[i].num}-й урок (до звонка):`;
+            timerEl.textContent = formatSec(e - cur);
+            dotEl.className = "status-dot active";
+            return;
+        }
+
+        if (i < bells.length - 1) {
+            const nextS = timeToSec(bells[i + 1].start);
+            if (cur >= e && cur < nextS) {
+                statusEl.textContent = `Перемена перед ${bells[i + 1].num}-м уроком:`;
+                timerEl.textContent = formatSec(nextS - cur);
+                dotEl.className = "status-dot break";
+                return;
+            }
+        }
+    }
+}
+
+// Переключение дней недели
+function showSchedule(day, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.getElementById('schedule-box').innerHTML = scheduleData[day].map(l => `<p style="margin: 5px 0;">${l}</p>`).join('');
+}
+
+// Фильтр ДЗ
+function filterHomework() {
+    const val = document.getElementById('subject-filter').value;
+    const list = val === 'all' ? homeworkData : homeworkData.filter(i => i.subject === val);
+    document.getElementById('homework-box').innerHTML = list.map(i => `
+        <div class="card">
+            <h3>${i.subject}</h3>
+            <p style="margin-top: 6px;">${i.task}</p>
         </div>
+    `).join('');
+}
 
-        <!-- ФРЕЙМ 1: Главная -->
-        <section id="about" class="page-frame active">
-            <h2>О нашем классе</h2>
-            <div class="card hero-card">
-                <img src="photo.jpg" alt="Фото 7ФМИ класса" class="hero-photo">
-                <div class="hero-desc">
-                    <h3>Портал 7ФМИ класса</h3>
-                    <p>Сделали этот сайт для нашего класса, чтобы не искать расписание на завтра и домашку по разным чатам.</p>
-                    <p>Переключайтесь между разделами в меню сверху: там есть время звонков, задания по предметам, ссылки на учебники и карта проезда до лицея.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- ФРЕЙМ 2: Расписание -->
-        <section id="schedule" class="page-frame">
-            <h2>Расписание уроков и звонков</h2>
-            <div class="tabs">
-                <button class="tab-btn active" onclick="showSchedule('mon', this)">Пн</button>
-                <button class="tab-btn" onclick="showSchedule('tue', this)">Вт</button>
-                <button class="tab-btn" onclick="showSchedule('wed', this)">Ср</button>
-                <button class="tab-btn" onclick="showSchedule('thu', this)">Чт</button>
-                <button class="tab-btn" onclick="showSchedule('fri', this)">Пт</button>
-            </div>
-            <div id="schedule-box" class="card"></div>
-        </section>
-
-        <!-- ФРЕЙМ 3: Домашнее задание -->
-        <section id="homework" class="page-frame">
-            <h2>Домашние задания</h2>
-            <select id="subject-filter" onchange="filterHomework()">
-                <option value="all">Все предметы</option>
-                <option value="Алгебра">Алгебра</option>
-                <option value="Физика">Физика</option>
-                <option value="Информатика">Информатика</option>
-                <option value="Русский язык">Русский язык</option>
-            </select>
-            <div id="homework-box" class="grid"></div>
-        </section>
-
-        <!-- ФРЕЙМ 4: Материалы -->
-        <section id="materials" class="page-frame">
-            <h2>Полезные материалы и учебники</h2>
-            <div class="grid">
-                <a href="https://dnevnik.ru" target="_blank" class="card link-card"> Электронный дневник</a>
-                <a href="#" class="card link-card"> Памятки по геометрии</a>
-                <a href="#" class="card link-card"> Учебник по информатике</a>
-            </div>
-        </section>
-
-        <!-- ФРЕЙМ 5: Где нас найти -->
-        <section id="contacts" class="page-frame">
-            <h2>Где нас найти</h2>
-            <div class="contacts-layout">
-                <div class="card contact-info">
-                    <h3>МАОУ Лицей №9 «Лидер» им. А.М. Клешко</h3>
-                    <p><strong>Адрес:</strong> 660059, г. Красноярск, ул. Семафорная, 247а</p>
-                    <p><strong>Наш кабинет:</strong> 3-й этаж, каб. 302 (7ФМИ класс)</p>
-                    <p><strong>Время занятий:</strong> Пн–Сб с 08:00 до 15:00</p>
-                    <p><strong>Остановка рядом:</strong> «ТЮЗ» или «Улица Семафорная»</p>
-                    <a href="https://yandex.ru" target="_blank" class="route-btn">Построить маршрут в Яндекс Картах</a>
-                </div>
-                <div class="card map-box">
-                    <iframe src="https://yandex.ru" width="100%" height="300" frameborder="0" allowfullscreen="true"></iframe>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        7ФМИ класс • МАОУ Лицей №9 «Лидер», Красноярск, 2026
-    </footer>
-
-    <script src="script.js"></script>
-</body>
-</html>
+// Запуск сразу
+showSchedule('mon');
+filterHomework();
+setInterval(updateBell, 1000);
+updateBell();
+</script>
