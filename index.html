@@ -3,97 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Портал 7ФМИ класса — Лицей №9 «Лидер»</title>
+    <title>Портал 7ФМИ — Лицей №9 «Лидер»</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Верхняя шапка как на образце -->
     <header class="site-header">
         <div class="container">
-            <div class="header-top">
-                <div class="brand">
-                    <div class="logo-circle">Л9</div>
-                    <div>
-                        <div class="brand-title">МАОУ Лицей №9 "Лидер" имени А.М. Клешко</div>
-                        <div class="brand-subtitle">Классный портал 7ФМИ • г. Красноярск, ул. Семафорная, 247а</div>
-                    </div>
+            <div class="brand">
+                <div class="logo-box">7ФМИ</div>
+                <div>
+                    <div class="brand-title">МАОУ Лицей №9 «Лидер» им. А.М. Клешко</div>
+                    <div class="brand-sub">Учебный портал класса • Красноярск</div>
                 </div>
             </div>
-
             <nav class="main-nav">
-                <a href="#about" class="active">Главная</a>
-                <a href="#schedule">Расписание уроков и звонков</a>
-                <a href="#homework">Домашние задания</a>
-                <a href="#news">Новости класса</a>
-                <a href="#materials">Полезные материалы</a>
+                <button class="nav-btn active" onclick="openTab('about', this)">Главная</button>
+                <button class="nav-btn" onclick="openTab('schedule', this)">Расписание</button>
+                <button class="nav-btn" onclick="openTab('homework', this)">Домашка</button>
+                <button class="nav-btn" onclick="openTab('materials', this)">Материалы</button>
             </nav>
         </div>
     </header>
 
     <main class="container">
-        <!-- Главный блок как на скриншоте: Заголовок + Фото слева и текст справа -->
-        <section id="about" class="hero-section">
-            <div class="hero-header">
-                <h1>Портал 7ФМИ класса Лицея №9 "Лидер"</h1>
-                <a href="#schedule" class="more-link">К расписанию →</a>
+        <!-- Виджет звонков (виден на всех экранах) -->
+        <div class="bell-widget">
+            <div class="bell-status">
+                <span class="status-dot" id="status-dot"></span>
+                <span id="lesson-status">Загрузка расписания...</span>
             </div>
+            <div class="bell-timer" id="lesson-timer">--:--</div>
+        </div>
 
-            <div class="hero-content">
-                <div class="hero-image-box">
-                    <!-- Замените lyceum.jpg на имя вашего загруженного фото -->
-                    <img src="lyceum.jpg" alt="Здание Лицея №9 Лидер">
+        <!-- ФРЕЙМ 1: Главная -->
+        <section id="about" class="page-frame active">
+            <div class="hero">
+                <div class="hero-img">
+                    <img src="photo.jpg" alt="Фото класса">
                 </div>
                 <div class="hero-text">
-                    <p>Добро пожаловать на информационный портал нашего класса! Здесь мы собрали всё, что нужно для учёбы каждый день, чтобы не искать важную информацию по разным чатам.</p>
-                    <p>На сайте всегда доступно актуальное расписание уроков и звонков, домашние задания с фильтром по предметам, свежие объявления класса и полезные материалы для подготовки к занятиям.</p>
+                    <h1>Портал 7ФМИ класса</h1>
+                    <p>Сделали этот сайт для нашего класса, чтобы не искать расписание на завтра и домашку по разным чатам.</p>
+                    <p>Переключайтесь между разделами в меню сверху: там есть время звонков, задания по предметам и ссылки на учебники.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Раздел 1: Расписание -->
-        <section id="schedule" class="content-section">
-            <h2>Расписание уроков и звонков</h2>
+        <!-- ФРЕЙМ 2: Расписание -->
+        <section id="schedule" class="page-frame">
+            <h2>Расписание уроков</h2>
             <div class="tabs">
                 <button class="tab-btn active" onclick="showSchedule('mon', this)">Пн</button>
                 <button class="tab-btn" onclick="showSchedule('tue', this)">Вт</button>
                 <button class="tab-btn" onclick="showSchedule('wed', this)">Ср</button>
+                <button class="tab-btn" onclick="showSchedule('thu', this)">Чт</button>
+                <button class="tab-btn" onclick="showSchedule('fri', this)">Пт</button>
             </div>
-            <div id="schedule-content" class="card"></div>
+            <div id="schedule-box" class="card"></div>
         </section>
 
-        <!-- Раздел 2: Домашнее задание -->
-        <section id="homework" class="content-section">
+        <!-- ФРЕЙМ 3: Домашние задания -->
+        <section id="homework" class="page-frame">
             <h2>Домашние задания</h2>
             <select id="subject-filter" onchange="filterHomework()">
                 <option value="all">Все предметы</option>
                 <option value="Алгебра">Алгебра</option>
                 <option value="Физика">Физика</option>
                 <option value="Информатика">Информатика</option>
+                <option value="Русский язык">Русский язык</option>
             </select>
-            <div id="homework-list" class="grid"></div>
+            <div id="homework-box" class="grid"></div>
         </section>
 
-        <!-- Раздел 3: Новости -->
-        <section id="news" class="content-section">
-            <h2>Новости и объявления класса</h2>
-            <div class="card">
-                <span class="badge">Важно</span>
-                <h3>Защита проектов по информатике</h3>
-                <p>Не забудьте подготовить презентации и проверить работу всех разделов сайта.</p>
-            </div>
-        </section>
-
-        <!-- Раздел 4: Материалы -->
-        <section id="materials" class="content-section">
-            <h2>Полезные материалы и ссылки на учебники</h2>
+        <!-- ФРЕЙМ 4: Материалы -->
+        <section id="materials" class="page-frame">
+            <h2>Полезные ссылки</h2>
             <div class="grid">
-                <a href="#" class="card link-card"> Электронный дневник</a>
-                <a href="#" class="card link-card"> Памятки и конспекты</a>
-                <a href="#" class="card link-card"> Учебники онлайн</a>
+                <a href="https://dnevnik.ru" target="_blank" class="card link-card">Электронный дневник</a>
+                <a href="#" class="card link-card">Памятки по физике и алгебре</a>
+                <a href="#" class="card link-card">Учебники в электронном виде</a>
             </div>
         </section>
     </main>
 
+    <footer class="site-footer">
+        <div class="container">
+            Проект учеников 7ФМИ класса • Лицей №9 «Лидер», 2026
+        </div>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
+
