@@ -13,7 +13,7 @@
                 <div class="logo-box">7ФМИ</div>
                 <div>
                     <div class="brand-title">МАОУ Лицей №9 «Лидер» им. А.М. Клешко</div>
-                    <div class="brand-sub">Учебный портал класса • Красноярск</div>
+                    <div class="brand-sub">Учебный портал класса • г. Красноярск, ул. Семафорная, 247а</div>
                 </div>
             </div>
             <nav class="main-nav">
@@ -21,12 +21,13 @@
                 <button class="nav-btn" onclick="openTab('schedule', this)">Расписание</button>
                 <button class="nav-btn" onclick="openTab('homework', this)">Домашка</button>
                 <button class="nav-btn" onclick="openTab('materials', this)">Материалы</button>
+                <button class="nav-btn" onclick="openTab('contacts', this)">Где нас найти</button>
             </nav>
         </div>
     </header>
 
     <main class="container">
-        <!-- Виджет звонков (виден на всех экранах) -->
+        <!-- Виджет звонков (работает до 8 урока на всех экранах) -->
         <div class="bell-widget">
             <div class="bell-status">
                 <span class="status-dot" id="status-dot"></span>
@@ -39,12 +40,12 @@
         <section id="about" class="page-frame active">
             <div class="hero">
                 <div class="hero-img">
-                    <img src="photo.jpg" alt="Фото класса">
+                    <img src="photo.jpg" alt="Фото 7ФМИ класса">
                 </div>
                 <div class="hero-text">
                     <h1>Портал 7ФМИ класса</h1>
                     <p>Сделали этот сайт для нашего класса, чтобы не искать расписание на завтра и домашку по разным чатам.</p>
-                    <p>Переключайтесь между разделами в меню сверху: там есть время звонков, задания по предметам и ссылки на учебники.</p>
+                    <p>Переключайтесь между разделами в меню сверху: там есть время звонков, задания по предметам, ссылки на учебники и карта проезда до лицея.</p>
                 </div>
             </div>
         </section>
@@ -84,15 +85,32 @@
                 <a href="#" class="card link-card">Учебники в электронном виде</a>
             </div>
         </section>
+
+        <!-- ФРЕЙМ 5: Где нас найти -->
+        <section id="contacts" class="page-frame">
+            <h2>Где нас найти</h2>
+            <div class="contacts-layout">
+                <div class="card contact-info">
+                    <h3>МАОУ Лицей №9 «Лидер» им. А.М. Клешко</h3>
+                    <p><strong>Адрес:</strong> 660059, г. Красноярск, ул. Семафорная, 247а</p>
+                    <p><strong>Наш кабинет:</strong> 3-й этаж, каб. 302 (7ФМИ класс)</p>
+                    <p><strong>Время занятий:</strong> Пн–Сб с 08:30 до 15:15</p>
+                    <p><strong>Остановка рядом:</strong> «ТЮЗ» или «Улица Семафорная»</p>
+                    <a href="https://yandex.ru" target="_blank" class="route-btn">Построить маршрут в Яндекс Картах</a>
+                </div>
+                <div class="map-box">
+                    <iframe src="https://yandex.ru" width="100%" height="320" frameborder="0" allowfullscreen="true"></iframe>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
         <div class="container">
-            Проект учеников 7ФМИ класса • Лицей №9 «Лидер», 2026
+            7ФМИ класс • МАОУ Лицей №9 «Лидер», Красноярск, 2026
         </div>
     </footer>
 
     <script src="script.js"></script>
 </body>
 </html>
-
