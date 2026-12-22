@@ -211,3 +211,33 @@
             var btns = document.querySelectorAll('.tab-btn');
             for (var i = 0; i < btns.length; i++) {
                 btns[i].classList.remove('active');
+            }
+            if (btn) {
+                btn.classList.add('active');
+            }
+            var lessons = scheduleData[day];
+            var html = '';
+            for (var j = 0; j < lessons.length; j++) {
+                html += '<p style="margin: 5px 0;">' + lessons[j] + '</p>';
+            }
+            document.getElementById('schedule-box').innerHTML = html;
+        }
+
+        function filterHomework() {
+            var val = document.getElementById('subject-filter').value;
+            var html = '';
+            for (var i = 0; i < homeworkData.length; i++) {
+                if (val === 'all' || homeworkData[i].subject === val) {
+                    html += '<div class="card"><h3>' + homeworkData[i].subject + '</h3><p style="margin-top:6px;">' + homeworkData[i].task + '</p></div>';
+                }
+            }
+            document.getElementById('homework-box').innerHTML = html;
+        }
+
+        showSchedule('mon');
+        filterHomework();
+        setInterval(updateBell, 1000);
+        updateBell();
+    </script>
+</body>
+</html>
