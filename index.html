@@ -20,7 +20,6 @@
     </header>
 
     <main>
-        <!-- Виджет звонков (работает до 8 урока) -->
         <div class="bell-widget">
             <div class="bell-status">
                 <span class="status-dot" id="status-dot"></span>
@@ -29,11 +28,13 @@
             <div class="bell-timer" id="lesson-timer">--:--</div>
         </div>
 
-        <!-- ФРЕЙМ 1: Главная -->
         <section id="about" class="page-frame active">
             <h2>О нашем классе</h2>
             <div class="card hero-card">
-                <img src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='640' height='440' viewBox='0 0 640 440'><rect width='640' height='440' fill='%231e3a8a'/><circle cx='540' cy='90' r='120' fill='%232563eb' opacity='0.5'/><circle cx='100' cy='380' r='140' fill='%233b82f6' opacity='0.3'/><text x='50%25' y='45%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-size='56' font-weight='bold'>7ФМИ КЛАСС</text><text x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' fill='%23bfdbfe' font-family='Arial, sans-serif' font-size='22'>МАОУ Лицей №9 «Лидер» • Красноярск</text></svg>" alt="7ФМИ класс" class="hero-photo">
+                <div class="hero-photo" style="background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;">
+                    <div style="font-size: 36px; font-weight: bold;">7ФМИ КЛАСС</div>
+                    <div style="font-size: 15px; margin-top: 8px; opacity: 0.9;">МАОУ Лицей №9 «Лидер» • Красноярск</div>
+                </div>
                 <div class="hero-desc">
                     <h3>Портал 7ФМИ класса</h3>
                     <p>Сделали этот сайт для нашего класса, чтобы не искать расписание на завтра и домашку по разным чатам.</p>
@@ -42,7 +43,6 @@
             </div>
         </section>
 
-        <!-- ФРЕЙМ 2: Расписание -->
         <section id="schedule" class="page-frame">
             <h2>Расписание уроков и звонков</h2>
             <div class="tabs">
@@ -55,7 +55,6 @@
             <div id="schedule-box" class="card"></div>
         </section>
 
-        <!-- ФРЕЙМ 3: Домашнее задание -->
         <section id="homework" class="page-frame">
             <h2>Домашние задания</h2>
             <select id="subject-filter" onchange="filterHomework()">
@@ -68,7 +67,6 @@
             <div id="homework-box" class="grid"></div>
         </section>
 
-        <!-- ФРЕЙМ 4: Материалы -->
         <section id="materials" class="page-frame">
             <h2>Полезные материалы и учебники</h2>
             <div class="grid">
@@ -78,7 +76,6 @@
             </div>
         </section>
 
-        <!-- ФРЕЙМ 5: Где нас найти -->
         <section id="contacts" class="page-frame">
             <h2>Где нас найти</h2>
             <div class="contacts-layout">
@@ -102,7 +99,7 @@
     </footer>
 
     <script>
-        const bells = [
+        var bells = [
             { num: 1, start: "08:00", end: "08:40" },
             { num: 2, start: "08:50", end: "09:30" },
             { num: 3, start: "09:40", end: "10:20" },
@@ -113,7 +110,7 @@
             { num: 8, start: "14:20", end: "15:00" }
         ];
 
-        const scheduleData = {
+        var scheduleData = {
             mon: ["1. Алгебра (каб. 302)", "2. Физика (каб. 210)", "3. Русский язык (каб. 105)", "4. История (каб. 204)"],
             tue: ["1. Информатика (каб. 401)", "2. Геометрия (каб. 302)", "3. Английский язык (каб. 110)", "4. Биология (каб. 312)"],
             wed: ["1. Физика (каб. 210)", "2. Алгебра (каб. 302)", "3. Литература (каб. 105)", "4. Физкультура (спортзал)"],
@@ -121,7 +118,7 @@
             fri: ["1. Геометрия (каб. 302)", "2. Английский язык (каб. 110)", "3. Биология (каб. 312)", "4. ОБЗР (каб. 102)"]
         };
 
-        const homeworkData = [
+        var homeworkData = [
             { subject: "Алгебра", task: "№ 412, 415 (а, б) в тетради" },
             { subject: "Физика", task: "§ 24, ответить на вопросы после параграфа" },
             { subject: "Информатика", task: "Доделать проект сайта класса" },
@@ -129,28 +126,38 @@
         ];
 
         function openTab(frameId, clickedBtn) {
-            document.querySelectorAll('.page-frame').forEach(frame => frame.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            var frames = document.querySelectorAll('.page-frame');
+            for (var i = 0; i < frames.length; i++) {
+                frames[i].classList.remove('active');
+            }
+            var btns = document.querySelectorAll('.nav-btn');
+            for (var j = 0; j < btns.length; j++) {
+                btns[j].classList.remove('active');
+            }
             document.getElementById(frameId).classList.add('active');
-            if (clickedBtn) clickedBtn.classList.add('active');
+            if (clickedBtn) {
+                clickedBtn.classList.add('active');
+            }
         }
 
         function timeToSec(str) {
-            const [h, m] = str.split(':').map(Number);
-            return h * 3600 + m * 60;
+            var parts = str.split(':');
+            return Number(parts[0]) * 3600 + Number(parts[1]) * 60;
         }
 
         function formatSec(sec) {
-            const m = Math.floor(sec / 60);
-            const s = sec % 60;
-            return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+            var m = Math.floor(sec / 60);
+            var s = sec % 60;
+            var mm = m < 10 ? '0' + m : '' + m;
+            var ss = s < 10 ? '0' + s : '' + s;
+            return mm + ':' + ss;
         }
 
         function updateBell() {
-            const now = new Date();
-            const statusEl = document.getElementById('lesson-status');
-            const timerEl = document.getElementById('lesson-timer');
-            const dotEl = document.getElementById('status-dot');
+            var now = new Date();
+            var statusEl = document.getElementById('lesson-status');
+            var timerEl = document.getElementById('lesson-timer');
+            var dotEl = document.getElementById('status-dot');
 
             if (now.getDay() === 0) {
                 statusEl.textContent = "Сегодня выходной";
@@ -159,9 +166,9 @@
                 return;
             }
 
-            const cur = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-            const first = timeToSec(bells[0].start);
-            const last = timeToSec(bells[bells.length - 1].end);
+            var cur = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+            var first = timeToSec(bells[0].start);
+            var last = timeToSec(bells[bells.length - 1].end);
 
             if (cur < first) {
                 statusEl.textContent = "До 1-го урока осталось:";
@@ -177,9 +184,9 @@
                 return;
             }
 
-            for (let i = 0; i < bells.length; i++) {
-                const s = timeToSec(bells[i].start);
-                const e = timeToSec(bells[i].end);
+            for (var i = 0; i < bells.length; i++) {
+                var s = timeToSec(bells[i].start);
+                var e = timeToSec(bells[i].end);
 
                 if (cur >= s && cur < e) {
                     statusEl.textContent = "Идёт " + bells[i].num + "-й урок (до звонка):";
@@ -189,9 +196,18 @@
                 }
 
                 if (i < bells.length - 1) {
-                    const nextS = timeToSec(bells[i + 1].start);
+                    var nextS = timeToSec(bells[i + 1].start);
                     if (cur >= e && cur < nextS) {
                         statusEl.textContent = "Перемена перед " + bells[i + 1].num + "-м уроком:";
                         timerEl.textContent = formatSec(nextS - cur);
                         dotEl.className = "status-dot break";
                         return;
+                    }
+                }
+            }
+        }
+
+        function showSchedule(day, btn) {
+            var btns = document.querySelectorAll('.tab-btn');
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].classList.remove('active');
