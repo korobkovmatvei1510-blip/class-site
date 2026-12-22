@@ -97,8 +97,7 @@
     <footer>
         7ФМИ класс • МАОУ Лицей №9 «Лидер», Красноярск, 2026
     </footer>
-
-    <script>
+        <script>
         var bells = [
             { num: 1, start: "08:00", end: "08:40" },
             { num: 2, start: "08:50", end: "09:30" },
@@ -135,9 +134,7 @@
                 btns[j].classList.remove('active');
             }
             document.getElementById(frameId).classList.add('active');
-            if (clickedBtn) {
-                clickedBtn.classList.add('active');
-            }
+            if (clickedBtn) clickedBtn.classList.add('active');
         }
 
         function timeToSec(str) {
@@ -148,9 +145,7 @@
         function formatSec(sec) {
             var m = Math.floor(sec / 60);
             var s = sec % 60;
-            var mm = m < 10 ? '0' + m : '' + m;
-            var ss = s < 10 ? '0' + s : '' + s;
-            return mm + ':' + ss;
+            return (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
         }
 
         function updateBell() {
@@ -211,3 +206,43 @@
             var btns = document.querySelectorAll('.tab-btn');
             for (var i = 0; i < btns.length; i++) {
                 btns[i].classList.remove('active');
+            }
+            if (btn) btn.classList.add('active');
+            var box = document.getElementById('schedule-box');
+            box.innerHTML = '';
+            var lessons = scheduleData[day];
+            for (var j = 0; j < lessons.length; j++) {
+                var p = document.createElement('p');
+                p.style.margin = '5px 0';
+                p.textContent = lessons[j];
+                box.appendChild(p);
+            }
+        }
+
+        function filterHomework() {
+            var val = document.getElementById('subject-filter').value;
+            var box = document.getElementById('homework-box');
+            box.innerHTML = '';
+            for (var i = 0; i < homeworkData.length; i++) {
+                if (val === 'all' || homeworkData[i].subject === val) {
+                    var card = document.createElement('div');
+                    card.className = 'card';
+                    var h3 = document.createElement('h3');
+                    h3.textContent = homeworkData[i].subject;
+                    var p = document.createElement('p');
+                    p.style.marginTop = '6px';
+                    p.textContent = homeworkData[i].task;
+                    card.appendChild(h3);
+                    card.appendChild(p);
+                    box.appendChild(card);
+                }
+            }
+        }
+
+        showSchedule('mon');
+        filterHomework();
+        setInterval(updateBell, 1000);
+        updateBell();
+    </script>
+</body>
+</html>
