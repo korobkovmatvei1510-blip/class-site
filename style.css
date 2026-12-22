@@ -3,20 +3,6 @@ body { background-color: #f4f6f9; color: #333; line-height: 1.6; }
 
 /* Синяя шапка из первого дизайна */
 header { background: #2563eb; color: white; padding: 1.5rem; text-align: center; }
-header { background: #2563eb; color: white; padding: 1.5rem; text-align: center; position: relative; }
-
-.header-qr {
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    width: 80px;
-    height: 80px;
-    border-radius: 6px;
-}
-
-@media (max-width: 700px) {
-    .header-qr { display: none; }
-}
 
 
 .header-sub { font-size: 0.9rem; opacity: 0.9; margin-top: 4px; }
