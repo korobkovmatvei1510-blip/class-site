@@ -3,6 +3,23 @@ body { background-color: #f4f6f9; color: #333; line-height: 1.6; }
 
 /* Синяя шапка из первого дизайна */
 header { background: #2563eb; color: white; padding: 1.5rem; text-align: center; }
+header { background: #2563eb; color: white; padding: 1.5rem; text-align: center; position: relative; }
+
+.header-qr {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    width: 85px;
+    height: 85px;
+    background: white;
+    padding: 4px;
+    border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+    .header-qr { display: none; } /* На узком экране телефона скрываем, чтобы не перекрывал текст */
+}
+
 .header-sub { font-size: 0.9rem; opacity: 0.9; margin-top: 4px; }
 
 nav { margin-top: 1rem; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
